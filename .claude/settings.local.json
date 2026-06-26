@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\ASUS\\\\Downloads\\\\zync google\" -Recurse -Force)",
+      "Bash(Select-Object FullName)",
+      "Bash(ConvertTo-Json)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(powershell -c \"\\(Get-Item gas/App.html\\).Length / 1KB\")",
+      "Bash(echo \"EXIT_CODE_GS:$?\")",
+      "Bash(echo \"EXIT_CODE_TSX:$?\")",
+      "Bash(vercel --version)",
+      "Bash(vercel --yes --name zync-finance)",
+      "Bash(vercel --prod --yes)",
+      "Bash(node -e \"const p = require\\('./package.json'\\); console.log\\('type:', p.type\\); console.log\\('node:', process.version\\);\")",
+      "Bash(vercel env *)",
+      "Bash(lsof -ti:3001)",
+      "Bash(xargs kill -9)",
+      "Bash(pkill -f \"npm run dev\")",
+      "Bash(pkill -f \"tsx server\")",
+      "Bash(killall node *)",
+      "Bash(PORT=3002 npm run dev)",
+      "Bash(curl -s http://localhost:3002)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(curl -s \"http://localhost:3002/src/App.tsx\")",
+      "Bash(grep -n \"\\\\/api\\\\/\" \"C:\\\\Users\\\\ASUS\\\\Downloads\\\\zync google\\\\server.ts\")",
+      "Bash(killall -9 node)",
+      "Read(//tmp/**)",
+      "Bash(awk '{print $2}')",
+      "Bash(netstat -ano)",
+      "Bash(PORT=3005 npm run dev)",
+      "Bash(curl -s http://localhost:3005)",
+      "Bash(curl -s -X POST http://localhost:3005/api/auth -H 'Content-Type: application/json' -d '{\"username\":\"kamu\",\"password\":\"clairedelune\"}')",
+      "Bash(curl -s -X POST http://localhost:3005/api/auth -H 'Content-Type: application/json' -d '{\"username\":\"wrong\",\"password\":\"wrong\"}')",
+      "Bash(git add *)",
+      "Bash(npx vercel *)",
+      "Bash(vercel deploy *)",
+      "Bash(curl -s https://zync-finance-steel.vercel.app/)",
+      "Bash(curl -s https://zync-finance-steel.vercel.app/assets/index-D5-H_rS4.js)"
+    ]
+  }
+}

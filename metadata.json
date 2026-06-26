@@ -1,0 +1,10 @@
+{
+  "name": "Zync",
+  "description": "A smart personal finance manager with AI Magic Input, OCR receipt scanning, and Material You design.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

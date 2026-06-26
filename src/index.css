@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* ─── BASE ─────────────────────────────────────────────────── */
+@layer base {
+  body {
+    @apply bg-bento-bg text-bento-text font-sans antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* ─── DARK THEME VARIABLES ──────────────────────────────────── */
+[data-theme="dark"] {
+  --color-bento-bg:       #0B0F1A;
+  --color-bento-text:     #F0F4FF;
+  --color-bento-primary:  #60A5FA;
+  --color-bento-secondary:#1A2236;
+  --color-bento-accent:   #A78BFA;
+  --color-bento-surface:  #131929;
+  --color-bento-border:   #1E2D45;
+  --color-bento-card-bg:  #1A2236;
+
+  /* CRITICAL: set color directly so ALL children without explicit
+     color class inherit white text (not dark #1D1B20 from Tailwind config) */
+  color: #F0F4FF;
+  background-color: #0B0F1A;
+
+  color-scheme: dark;
+}
+
+/* Juga override utility class text-bento-text dan bg-bento-* */
+[data-theme="dark"] .text-bento-text   { color: #F0F4FF !important; }
+[data-theme="dark"] .bg-bento-bg       { background-color: #0B0F1A !important; }
+[data-theme="dark"] .bg-bento-surface  { background-color: #131929 !important; }
+[data-theme="dark"] .bg-bento-secondary{ background-color: #1A2236 !important; }
+[data-theme="dark"] .text-bento-primary { color: #60A5FA !important; }
+[data-theme="dark"] .border-bento-border{ border-color: #1E2D45 !important; }
+
+/* ─── DARK: Tailwind utility text overrides ─────────────────── */
+/* Scale: lightest (900) → near-white, darkest (300) → still readable */
+[data-theme="dark"] .text-slate-900  { color: #F0F4FF !important; }
+[data-theme="dark"] .text-slate-800  { color: #E2E8F8 !important; }
+[data-theme="dark"] .text-slate-700  { color: #C8D6EC !important; }
+[data-theme="dark"] .text-slate-600  { color: #A0B4CC !important; }
+[data-theme="dark"] .text-slate-500  { color: #7E9AB8 !important; }  /* was too dark */
+[data-theme="dark"] .text-slate-400  { color: #6B88A4 !important; }  /* was too dark */
+[data-theme="dark"] .text-slate-300  { color: #94A3B8 !important; }  /* keep readable */
+
+/* ─── DARK: Tailwind background overrides ────────────────────── */
+[data-theme="dark"] .bg-white        { background-color: #131929 !important; }
+[data-theme="dark"] .bg-slate-50     { background-color: #1A2236 !important; }
+[data-theme="dark"] .bg-slate-100    { background-color: #1E2D45 !important; }
+[data-theme="dark"] .bg-slate-200    { background-color: #253550 !important; }
+
+/* bg-white with opacity modifier — Tailwind uses different class names */
+[data-theme="dark"] .bg-white\/70    { background: rgba(11,15,26,0.88) !important; }
+[data-theme="dark"] .bg-white\/90    { background: rgba(19,25,41,0.95) !important; }
+[data-theme="dark"] .bg-white\/5     { background: rgba(255,255,255,0.05) !important; }
+
+/* ─── BUG FIX: bg-bento-text card (Visual Insights) ─────────
+   In dark mode --bento-text = #F0F4FF (near-white), so
+   bg-bento-text becomes white while text inside is text-white
+   → both white = invisible. Force it to a dark navy instead. */
+[data-theme="dark"] .bg-bento-text {
+  background-color: #0D1627 !important;
+}
+
+/* ─── DARK: Border overrides ─────────────────────────────────── */
+[data-theme="dark"] .border-slate-100 { border-color: #1E2D45 !important; }
+[data-theme="dark"] .border-slate-200 { border-color: #253550 !important; }
+[data-theme="dark"] .border-white     { border-color: #1E2D45 !important; }
+[data-theme="dark"] .border-white\/40 { border-color: rgba(30,45,69,0.6) !important; }
+/* Only override border-t/b when used with slate colors (not standalone) */
+[data-theme="dark"] .border-t.border-slate-100,
+[data-theme="dark"] .border-b.border-slate-100 { border-color: #1E2D45 !important; }
+
+/* ─── DARK: Light accent backgrounds ────────────────────────── */
+[data-theme="dark"] .bg-red-50      { background-color: rgba(239,68,68,0.12) !important; }
+[data-theme="dark"] .bg-red-400     { background-color: rgba(248,113,113,0.85) !important; }
+[data-theme="dark"] .bg-rose-50     { background-color: rgba(251,113,133,0.12) !important; }
+[data-theme="dark"] .bg-emerald-50  { background-color: rgba(16,185,129,0.12) !important; }
+[data-theme="dark"] .bg-amber-50    { background-color: rgba(245,158,11,0.12) !important; }
+[data-theme="dark"] .bg-amber-400   { background-color: rgba(251,191,36,0.85) !important; }
+[data-theme="dark"] .bg-indigo-50   { background-color: rgba(99,102,241,0.12) !important; }
+[data-theme="dark"] .bg-purple-50   { background-color: rgba(168,85,247,0.12) !important; }
+
+/* ─── DARK: Accent text colors ──────────────────────────────── */
+[data-theme="dark"] .text-red-700    { color: #FCA5A5 !important; }
+[data-theme="dark"] .text-red-600    { color: #F87171 !important; }
+[data-theme="dark"] .text-red-500    { color: #F87171 !important; }
+[data-theme="dark"] .text-red-400    { color: #FCA5A5 !important; }
+[data-theme="dark"] .text-rose-700   { color: #FCA5A5 !important; }
+[data-theme="dark"] .text-rose-600   { color: #FB7185 !important; }
+[data-theme="dark"] .text-rose-500   { color: #FB7185 !important; }
+[data-theme="dark"] .text-emerald-700{ color: #6EE7B7 !important; }
+[data-theme="dark"] .text-emerald-600{ color: #34D399 !important; }
+[data-theme="dark"] .text-emerald-500{ color: #34D399 !important; }
+[data-theme="dark"] .text-amber-600  { color: #FCD34D !important; }
+[data-theme="dark"] .text-amber-500  { color: #FCD34D !important; }
+[data-theme="dark"] .text-amber-400  { color: #FDE68A !important; }
+[data-theme="dark"] .text-indigo-600 { color: #818CF8 !important; }
+[data-theme="dark"] .text-indigo-500 { color: #A5B4FC !important; }
+[data-theme="dark"] .text-indigo-300 { color: #A5B4FC !important; }
+
+/* ─── DARK: Accent border colors ─────────────────────────────── */
+[data-theme="dark"] .border-red-100    { border-color: rgba(239,68,68,0.25) !important; }
+[data-theme="dark"] .border-emerald-100{ border-color: rgba(16,185,129,0.25) !important; }
+[data-theme="dark"] .border-emerald-500{ border-color: rgba(16,185,129,0.5) !important; }
+[data-theme="dark"] .border-indigo-100 { border-color: rgba(99,102,241,0.25) !important; }
+
+/* ─── DARK: Form elements ────────────────────────────────────── */
+[data-theme="dark"] input:not([type="color"]):not([type="range"]):not([type="checkbox"]),
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  color: #E2E8F8 !important;
+}
+
+/* Inputs that have their own bg (not bg-transparent) get dark bg */
+[data-theme="dark"] input:not([type="color"]):not([type="range"]):not([type="checkbox"]):not(.bg-transparent),
+[data-theme="dark"] select:not(.bg-transparent),
+[data-theme="dark"] textarea:not(.bg-transparent) {
+  background-color: #131929 !important;
+  border-color: #1E2D45 !important;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #3D5470 !important;
+}
+
+[data-theme="dark"] select option {
+  background-color: #131929;
+  color: #E2E8F8;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] textarea:focus {
+  border-color: var(--color-bento-primary) !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15) !important;
+  outline: none !important;
+}
+
+[data-theme="dark"] input[type="color"] {
+  background-color: #1A2236 !important;
+  border-color: #1E2D45 !important;
+}
+
+/* ─── DARK: Bottom nav bar ────────────────────────────────────── */
+[data-theme="dark"] nav.fixed {
+  background: rgba(11,15,26,0.92) !important;
+  border-color: rgba(30,45,69,0.6) !important;
+}
+
+/* ─── DARK: Chart tooltip ─────────────────────────────────────── */
+[data-theme="dark"] .recharts-tooltip-wrapper .bg-white\/90,
+[data-theme="dark"] .recharts-default-tooltip {
+  background-color: #131929 !important;
+  border-color: #1E2D45 !important;
+  color: #E2E8F8 !important;
+}
+
+/* ─── DARK: Modal bottom sheets ──────────────────────────────── */
+/* Target only modal sheets (fixed + rounded-t-3xl + bg-white) */
+[data-theme="dark"] .fixed.rounded-t-3xl {
+  background-color: #131929 !important;
+}
+
+[data-theme="dark"] .divide-slate-100 > * + * { border-color: #1E2D45 !important; }
+
+/* ─── DARK: Login card ────────────────────────────────────────── */
+[data-theme="dark"] .login-card {
+  background-color: #131929 !important;
+  border-color: #1E2D45 !important;
+}
+
+/* ─── GREEN THEME VARIABLES ─────────────────────────────────── */
+[data-theme="green"] {
+  --color-bento-bg:       #F4FBF7;
+  --color-bento-text:     #1A2E22;
+  --color-bento-primary:  #16A34A;
+  --color-bento-secondary:#D1EAD9;
+  --color-bento-accent:   #2DD4BF;
+  --color-bento-surface:  #F0FAF4;
+  --color-bento-border:   #D1EAD9;
+  --color-bento-card-bg:  #ECFDF5;
+
+  color-scheme: light;
+}
+
+/* ─── TRANSITIONS ───────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+}
+
+/* ─── CARD ──────────────────────────────────────────────────── */
+.m3-card {
+  background-color: var(--color-bento-card-bg, #fff);
+  color: var(--color-bento-text);
+  border-radius: 2rem;
+  padding: 1.5rem;
+  border-width: 1px;
+  border-color: var(--color-bento-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.m3-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -6px rgba(0,0,0,0.12);
+}
+
+/* ─── BUTTONS ───────────────────────────────────────────────── */
+.m3-button {
+  border-radius: 1rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.m3-button:active { scale: 0.96; }
+
+.m3-button-primary {
+  background: linear-gradient(135deg, var(--color-bento-primary), var(--color-bento-accent));
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
+}
+.m3-button-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  transform: translateY(-1px);
+}
+.m3-button-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.m3-button-secondary {
+  background-color: var(--color-bento-secondary);
+  color: var(--color-bento-text);
+  transition: all 0.2s ease;
+}
+.m3-button-secondary:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-bento-accent);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bento-primary);
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── GLOW EFFECTS (dark only) ──────────────────────────────── */
+[data-theme="dark"] .glow-primary {
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.25);
+}
+[data-theme="dark"] .glow-success {
+  box-shadow: 0 0 16px rgba(52, 211, 153, 0.2);
+}
+[data-theme="dark"] .glow-danger {
+  box-shadow: 0 0 16px rgba(248, 113, 113, 0.2);
+}
+
+/* ─── GLASSMORPHISM ─────────────────────────────────────────── */
+.glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.glass-card {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+[data-theme="green"] .glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* ─── HOVER LIFT ────────────────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -8px rgba(0,0,0,0.15);
+}
+[data-theme="dark"] .hover-lift:hover {
+  box-shadow: 0 16px 32px -8px rgba(0,0,0,0.5);
+}
+
+/* ─── GRADIENT TEXT ─────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-bento-primary), var(--color-bento-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── PROGRESS BAR ──────────────────────────────────────────── */
+.progress-bar {
+  transition: width 0.6s ease;
+}
+[data-theme="dark"] .progress-glow {
+  box-shadow: 0 0 8px currentColor;
+}
