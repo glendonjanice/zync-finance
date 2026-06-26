@@ -2,6 +2,13 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+/* ─── TOP PROGRESS BAR ──────────────────────────────────────── */
+@keyframes progress {
+  0%   { width: 0%; opacity: 1; }
+  60%  { width: 85%; opacity: 1; }
+  100% { width: 100%; opacity: 0; }
+}
+
 /* ─── BASE ─────────────────────────────────────────────────── */
 @layer base {
   body {

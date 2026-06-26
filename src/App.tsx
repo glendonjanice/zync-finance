@@ -275,6 +275,7 @@ export default function App() {
   const [goals, setGoals] = useState<Goal[]>([]);
   const [recurringBills, setRecurringBills] = useState<RecurringBill[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isRefetching, setIsRefetching] = useState(false);
   const [userName, setUserName] = useState("Nama Kamu");
   const [greetings, setGreetings] = useState<string[]>([
     "Track your finances, build your future 🚀",
@@ -488,7 +489,8 @@ export default function App() {
     }
   };
 
-  const fetchData = async () => {
+  const fetchData = async (silent = false) => {
+    if (silent) setIsRefetching(true);
     try {
       // ── Satu request menggantikan 6 round-trip terpisah ──
       let all: any;
@@ -531,6 +533,7 @@ export default function App() {
       }
     } finally {
       setIsLoading(false);
+      setIsRefetching(false);
     }
   };
 
@@ -554,7 +557,7 @@ export default function App() {
 
     // Fetch fresh data di background
     fetchData();
-    const interval = window.setInterval(fetchData, 30000);
+    const interval = window.setInterval(() => fetchData(true), 30000);
     return () => window.clearInterval(interval);
   }, [isAuthenticated, loggedInUsername]); // Re-run setelah login selesai atau user switch
 
@@ -607,7 +610,7 @@ export default function App() {
         amount: parseFloat(parseAmountInput(manualForm.amount)),
       });
       setShowAddModal(false);
-      fetchData();
+      fetchData(true);
       setManualForm({
         amount: "",
         description: "",
@@ -637,7 +640,7 @@ export default function App() {
         amount: Number(parseAmountInput(transferForm.amount)),
       });
       setShowAddModal(false);
-      fetchData();
+      fetchData(true);
       setTransferForm({
         from_wallet_id: "",
         to_wallet_id: "",
@@ -661,7 +664,7 @@ export default function App() {
         budget_limit: Number(parseAmountInput(categoryForm.budget_limit)) || 0,
       });
       setShowAddModal(false);
-      fetchData();
+      fetchData(true);
       setCategoryForm({
         name: "",
         icon: "Utensils",
@@ -692,7 +695,7 @@ export default function App() {
         due_date: Number(billForm.due_date),
       });
       setShowAddModal(false);
-      fetchData();
+      fetchData(true);
       setBillForm({ name: "", amount: "", due_date: "1", category_id: "" });
       addToast("Tagihan rutin berhasil ditambahkan!");
     } catch {
@@ -712,7 +715,7 @@ export default function App() {
         is_default: walletForm.is_default ? 1 : 0,
       });
       setShowAddModal(false);
-      fetchData();
+      fetchData(true);
       setWalletForm({
         name: "",
         balance: "",
@@ -739,7 +742,7 @@ export default function App() {
         current_amount: Number(parseAmountInput(goalForm.current_amount)) || 0,
       });
       setShowAddModal(false);
-      fetchData();
+      fetchData(true);
       setGoalForm({
         name: "",
         target_amount: "",
@@ -761,14 +764,17 @@ export default function App() {
       addToast("Masukkan nominal yang valid.", "error");
       return;
     }
+    setLoadingId(`goal-${goalId}`);
     try {
       await callApi("updateGoalAmount", { id: goalId, amount });
       setAddToGoalId(null);
       setAddToGoalAmount("");
-      fetchData();
+      fetchData(true);
       addToast("Dana berhasil ditambahkan ke goal!");
     } catch {
       addToast("Gagal update goal.", "error");
+    } finally {
+      setLoadingId(null);
     }
   };
 
@@ -777,7 +783,7 @@ export default function App() {
     setLoadingId(goalId);
     try {
       await callApi("deleteGoal", { id: goalId });
-      fetchData();
+      fetchData(true);
       addToast("Target berhasil dihapus.");
     } catch {
       addToast("Gagal menghapus target.", "error");
@@ -791,7 +797,7 @@ export default function App() {
     setLoadingId(txId);
     try {
       await callApi("deleteTransaction", { id: txId });
-      fetchData();
+      fetchData(true);
       addToast("Transaksi berhasil dihapus.");
     } catch {
       addToast("Gagal menghapus transaksi.", "error");
@@ -805,7 +811,7 @@ export default function App() {
     setLoadingId(billId);
     try {
       await callApi("deleteBill", { id: billId });
-      fetchData();
+      fetchData(true);
       addToast("Tagihan berhasil dihapus.");
     } catch {
       addToast("Gagal menghapus tagihan.", "error");
@@ -819,7 +825,7 @@ export default function App() {
     setLoadingId(walletId);
     try {
       await callApi("deleteWallet", { id: walletId });
-      fetchData();
+      fetchData(true);
       addToast("Dompet berhasil dihapus.");
     } catch {
       addToast("Gagal menghapus dompet.", "error");
@@ -841,7 +847,7 @@ export default function App() {
       await callApi("editWallet", { id: editingWalletId, ...editWalletForm });
       setShowAddModal(false);
       setEditingWalletId(null);
-      fetchData();
+      fetchData(true);
       addToast("Dompet berhasil diubah!");
     } catch {
       addToast("Gagal mengubah dompet.", "error");
@@ -863,7 +869,7 @@ export default function App() {
       await callApi("editGoal", { id: editingGoalId, name: editGoalForm.name, target_amount: Number(parseAmountInput(editGoalForm.target_amount)), deadline: editGoalForm.deadline, color: editGoalForm.color });
       setShowAddModal(false);
       setEditingGoalId(null);
-      fetchData();
+      fetchData(true);
       addToast("Target berhasil diubah!");
     } catch {
       addToast("Gagal mengubah target.", "error");
@@ -885,7 +891,7 @@ export default function App() {
       await callApi("editCategory", { id: editingCategoryId, name: editCategoryForm.name, icon: editCategoryForm.icon, color: editCategoryForm.color, budget_limit: Number(parseAmountInput(editCategoryForm.budget_limit)) || 0 });
       setShowAddModal(false);
       setEditingCategoryId(null);
-      fetchData();
+      fetchData(true);
       addToast("Kategori berhasil diubah!");
     } catch {
       addToast("Gagal mengubah kategori.", "error");
@@ -898,7 +904,7 @@ export default function App() {
     setLoadingId(catId);
     try {
       await callApi("deleteCategory", { id: catId });
-      fetchData();
+      fetchData(true);
       addToast("Kategori berhasil dihapus.");
     } catch {
       addToast("Gagal menghapus kategori.", "error");
@@ -918,11 +924,11 @@ export default function App() {
     );
     try {
       await callApi("dismissBill", { id: bill.id });
-      fetchData();
+      fetchData(true);
       addToast(`Tagihan ${bill.name} diabaikan bulan ini.`);
     } catch {
       delete processedBillsRef.current[bill.id];
-      fetchData();
+      fetchData(true);
       addToast("Gagal mengabaikan tagihan.", "error");
     } finally {
       setLoadingId(null);
@@ -956,7 +962,7 @@ export default function App() {
         date: editForm.date,
       });
       setEditingTransaction(null);
-      fetchData();
+      fetchData(true);
       addToast("Transaksi berhasil diperbarui!");
     } catch {
       addToast("Gagal memperbarui transaksi.", "error");
@@ -995,11 +1001,11 @@ export default function App() {
         is_recurring: 1,
         recurring_id: bill.id,
       });
-      fetchData();
+      fetchData(true);
       addToast(`Tagihan ${bill.name} berhasil dicatat!`);
     } catch {
       delete processedBillsRef.current[bill.id];
-      fetchData();
+      fetchData(true);
       addToast("Gagal mencatat tagihan.", "error");
     } finally {
       setLoadingId(null);
@@ -1355,21 +1361,57 @@ export default function App() {
     );
   }
 
+  // ── Skeleton pulse component ─────────────────────────────────
+  const Sk = ({ className }: { className: string }) => (
+    <div className={`animate-pulse rounded-xl bg-slate-200 ${className}`}
+      style={isDark ? { backgroundColor: "#1E2D45" } : {}} />
+  );
+
   if (isLoading)
     return (
-      <div data-theme={theme} className="h-screen grid place-items-center bg-bento-bg">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white font-black text-2xl"
-            style={{ background: T.btnGrad, boxShadow: `0 8px 24px -4px ${isDark ? "rgba(96,165,250,0.3)" : "rgba(22,163,74,0.3)"}` }}>
-            Z
+      <div data-theme={theme} className="min-h-screen bg-bento-bg p-4 md:p-8">
+        {/* Header skeleton */}
+        <div className="flex justify-between items-center mb-8 max-w-7xl mx-auto">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-2xl animate-pulse" style={{ background: T.btnGrad, opacity: 0.6 }} />
+            <div className="space-y-2">
+              <Sk className="h-4 w-28" />
+              <Sk className="h-3 w-40" />
+            </div>
           </div>
-          <p className="font-bold text-sm" style={{ color: T.muted }}>Memuat Zync...</p>
+          <div className="flex gap-2">
+            <Sk className="h-9 w-9 rounded-2xl" />
+            <Sk className="h-9 w-9 rounded-2xl" />
+          </div>
         </div>
+        {/* Cards skeleton */}
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div className="md:col-span-8 space-y-4">
+            <Sk className="h-36 w-full" />
+            <Sk className="h-24 w-full" />
+            <Sk className="h-48 w-full" />
+          </div>
+          <div className="md:col-span-4 space-y-4">
+            <Sk className="h-52 w-full" />
+            <Sk className="h-36 w-full" />
+          </div>
+        </div>
+        {/* Loading label */}
+        <p className="text-center mt-8 text-xs font-bold animate-pulse" style={{ color: T.muted }}>
+          Memuat data...
+        </p>
       </div>
     );
 
   return (
     <div data-theme={theme} className="min-h-screen bg-bento-bg text-bento-text font-sans antialiased p-4 md:p-8 flex flex-col items-center">
+      {/* Top progress bar — muncul saat refetch setelah mutasi */}
+      {isRefetching && (
+        <div className="fixed top-0 left-0 right-0 z-[9999] h-0.5">
+          <div className="h-full bg-bento-primary animate-[progress_1.5s_ease-in-out_infinite]"
+            style={{ background: T.btnGrad }} />
+        </div>
+      )}
       <div className="w-full max-w-7xl">
         {/* ── Header ── */}
         <header className="flex justify-between items-center mb-6 md:mb-8 gap-2">
@@ -2665,8 +2707,9 @@ export default function App() {
                                 />
                                 <button
                                   onClick={() => handleAddToGoal(g.id)}
-                                  className="text-[10px] font-black text-white bg-emerald-500 px-2 py-1 rounded-lg uppercase hover:bg-emerald-600 transition-colors"
-                                >OK</button>
+                                  disabled={loadingId === `goal-${g.id}`}
+                                  className="text-[10px] font-black text-white bg-emerald-500 px-2 py-1 rounded-lg uppercase hover:bg-emerald-600 transition-colors disabled:opacity-60 flex items-center gap-1"
+                                >{loadingId === `goal-${g.id}` ? <div className="h-3 w-3 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : "OK"}</button>
                                 <button
                                   onClick={() => { setAddToGoalId(null); setAddToGoalAmount(""); }}
                                   className="text-[10px] font-black text-slate-400 px-2 py-1 rounded-lg hover:bg-slate-50 transition-colors"
@@ -2851,7 +2894,7 @@ export default function App() {
                                 disabled={loadingId === c.id}
                                 className="p-1 text-slate-300 hover:text-red-400 hover:bg-red-50 rounded-lg transition-colors flex-shrink-0"
                                 title="Hapus kategori"
-                              ><Trash2 size={12} /></button>
+                              >{loadingId === c.id ? <div className="h-3 w-3 border-2 border-slate-200 border-t-red-400 rounded-full animate-spin" /> : <Trash2 size={12} />}</button>
                             </div>
                             {hasBudget && (
                               <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden ml-9">
